@@ -13,7 +13,9 @@ import type {
   FilterApi,
   FunctionReference,
 } from "convex/server";
+import type * as infaq from "../infaq.js";
 import type * as loans from "../loans.js";
+import type * as savings from "../savings.js";
 import type * as transactions from "../transactions.js";
 
 /**
@@ -25,7 +27,9 @@ import type * as transactions from "../transactions.js";
  * ```
  */
 declare const fullApi: ApiFromModules<{
+  infaq: typeof infaq;
   loans: typeof loans;
+  savings: typeof savings;
   transactions: typeof transactions;
 }>;
 export declare const api: FilterApi<

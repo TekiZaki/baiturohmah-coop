@@ -8,7 +8,7 @@ export default function Simpanan() {
     "Semua"
   );
   const savings =
-    useQuery((api as any).savings.get, {
+    useQuery(api.savings.get, {
       type: typeFilter === "Semua" ? undefined : typeFilter,
     }) ?? [];
 
@@ -29,7 +29,9 @@ export default function Simpanan() {
         <select
           id="type-filter"
           value={typeFilter}
-          onChange={(e) => setTypeFilter(e.target.value as any)}
+          onChange={(e) =>
+            setTypeFilter(e.target.value as "Semua" | "Wajib" | "Sukarela")
+          }
           className="bg-brand-gray-light border border-gray-300 text-brand-gray text-sm rounded-lg focus:ring-brand-green focus:border-brand-green block p-2.5"
         >
           <option value="Semua">Semua</option>

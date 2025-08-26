@@ -2,9 +2,10 @@ import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { formatIDR } from "../lib/utils";
 import { useState, useMemo } from "react";
+import type { Doc } from "../../convex/_generated/dataModel";
 
 export default function Infaq() {
-  const allInfaq = useQuery(api.infaq.get) ?? [];
+  const allInfaq: Doc<"infaq">[] = useQuery(api.infaq.get) ?? [];
 
   // Create a dynamic list of months from the data for the filter
   const availableMonths = useMemo(() => {
